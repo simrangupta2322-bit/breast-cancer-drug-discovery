@@ -1,39 +1,69 @@
-# breast-cancer-drug-discovery
-In-silico identification of breast cancer drug-resistance genes, pathways, and candidate drug targets using NCBI GEO, STRING, DGIdb, and KM Plotter.
-# Breast Cancer Drug Resistance & Target Discovery
+# Breast Cancer Drug Discovery Pipeline (GSE67916)
 
-**Status:** In Progress (Day 1 Complete — Dataset Locked)
+A web-based bioinformatics workflow identifying hub genes and approved drug–target candidates from breast cancer gene expression data (**GSE67916**).
 
-## Project Goal
-This in-silico bioinformatics project investigates the molecular mechanisms of **tamoxifen resistance** in ER-positive (ER+) breast cancer. By comparing gene expression profiles of tamoxifen-resistant and tamoxifen-sensitive breast cancer cells, this workflow aims to:
-1. Identify significantly upregulated and downregulated genes driving drug resistance.
-2. Determine the key biological pathways and protein–protein interaction (PPI) hub genes involved.
-3. Evaluate clinical survival relevance and prioritize druggable targets for potential drug repurposing.
+## Workflow Overview
+1. **Differential Expression Analysis:** Identified significantly differentially expressed genes (DEGs) from NCBI GEO dataset **GSE67916** (`results/significant_DEGs_GSE67916.xlsx`).
+2. **PPI Network Construction:** Built protein–protein interaction networks in **STRING** using *Homo sapiens* and high-confidence interaction score (**0.700**).
+   - Downregulated network: **306 nodes**
+   - Upregulated network: **1,096 nodes**
+3. **Hub Gene Identification:** Calculated node degree in Google Sheets from STRING short `.tsv` edge lists and ranked the **Top 10 hub genes** for each network.
+4. **Drug–Target Identification:** Queried Top 10 hub genes in **DGIdb** (v5.0.14), filtered for **Approved** drugs, and ranked candidates by DGIdb interaction score.
 
-*Note: This is a computational hypothesis-generation study intended to guide future experimental validation.*
+## Top 10 Hub Genes (by Degree)
 
-## Dataset Source
-* **GEO Accession:** `GSE67916`
-* **Title:** Gene expression analysis in tamoxifen resistant ER+ breast cancer cell lines
-* **Organism:** *Homo sapiens*
-* **Experiment Type:** Expression profiling by array
-* **Platform:** `GPL570` (`[HG-U133_Plus_2] Affymetrix Human Genome U133 Plus 2.0 Array`)
-* **BioProject:** `PRJNA281201`
-* **Total Samples:** 18 (4 tamoxifen-resistant `TamR` cell lines vs. parental tamoxifen-sensitive `MCF7/S0.5`)
+### 306-Node Network (Downregulated)
+| Rank | Gene | Degree |
+| :---: | :--- | :---: |
+| 1 | ESR1 | 17 |
+| 2 | H4C6 | 16 |
+| 3 | CALM3 | 11 |
+| 4 | IGF1R | 10 |
+| 5 | BCL2 | 10 |
+| 6 | CCNB1 | 10 |
+| 7 | ERBB4 | 9 |
+| 8 | H3-3B | 9 |
+| 9 | KIF14 | 9 |
+| 10 | ITCH | 8 |
 
-## Workflow & Tools
-1. **Data Selection:** NCBI GEO (`GSE67916`)
-2. **Differential Expression Analysis:** GEO2R
-3. **Pathway Enrichment (GO / KEGG):** Enrichr / DAVID / ShinyGO
-4. **Protein–Protein Interaction (PPI) Network:** STRING
-5. **Drug–Gene Target Discovery:** DGIdb & DrugBank
-6. **Clinical Survival Validation:** Kaplan–Meier Plotter
+### 1,096-Node Network (Upregulated)
+| Rank | Gene | Degree |
+| :---: | :--- | :---: |
+| 1 | TP53 | 95 |
+| 2 | ANLN | 71 |
+| 3 | ACTB | 68 |
+| 4 | STAT1 | 61 |
+| 5 | H4C6 | 52 |
+| 6 | STAT3 | 44 |
+| 7 | DDX58 | 44 |
+| 8 | MAPK1 | 39 |
+| 9 | IFIH1 | 38 |
+| 10 | IFIT3 | 38 |
 
-## Repository Structure
-* `data/` — Dataset notes and sample group definitions
-* `results/` — Exported DEG tables, volcano plots, pathway charts, PPI networks, and survival curves
-* `LICENSE` — MIT License
-* `README.md` — Project overview, methods, and findings
+## Notable Approved Drug Candidates (DGIdb)
 
-## Results
-*To be updated as analysis progresses (Days 2–14).*
+### 306-Node Hub Genes (507 total interactions)
+- **IGF1R:** Teprotumumab* (1.3378), Mecasermin* (0.6689 / 0.4778)
+- **ESR1:** Lasofoxifene (0.6047), Camizestrant (0.5183), Elacestrant (0.4607), Estriol (0.3456), Estetrol (0.3456)
+- **ERBB4:** Dacomitinib (0.2582 / 0.2439), Afatinib* (0.2439)
+
+### 1,096-Node Hub Genes
+- **ACTB:** Ethinyl Estradiol (1.3771), Cyclophosphamide (0.2573)
+- **TP53:** Zanubrutinib (0.1653), Obinutuzumab (0.0992)
+- **MAPK1:** Rebamipide (0.1479), Doxifluridine (0.0888)
+- **STAT3:** Pyrimethamine (0.1395), Acitretin (0.1039)
+- **STAT1:** Cisplatin (0.0782)
+
+*\*Verify exact salt/variant suffix directly in the exported DGIdb CSV files.*
+
+## Tools Used
+- **NCBI GEO / GEO2R** (Dataset retrieval & DEGs)
+- **STRING** (PPI network analysis, confidence ≥ 0.700)
+- **Google Sheets** (Node degree calculation, filtering, ranking)
+- **DGIdb** (Drug–gene interaction mining)
+
+## Repository Contents
+- `results/significant_DEGs_GSE67916.xlsx` — Significant DEGs
+- `results/string_confidence_network_*.png` & `.tsv` — STRING PPI networks and edge lists
+- `results/hub_genes_*.xlsx` — Degree-ranked hub genes
+- `results/dgidb_306_nodes.csv` & `results/dgidb_1096_nodes.csv` — DGIdb drug–gene interaction tables
