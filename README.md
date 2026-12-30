@@ -41,6 +41,14 @@ A web-based bioinformatics workflow identifying hub genes and approved drug–ta
 | 10 | IFIT3 | 38 |
 
 ## Notable Approved Drug Candidates (DGIdb)
+## Survival Analysis Validation (KM Plotter)
+Kaplan–Meier survival analysis (`n = 4,929` breast cancer patients) validated the prognostic relevance of three top hub genes:
+
+| Gene (Probe ID) | PPI Network | HR (95% CI) | Logrank P-value | High Expression Effect |
+| :--- | :--- | :---: | :---: | :--- |
+| ESR1 (`205225_at`) | Downregulated (306 nodes) | 0.64 (0.58–0.71) | `< 1e-16` | Better survival |
+| BCL2 (`207005_s_at`) | Downregulated (306 nodes) | 0.73 (0.66–0.81) | `1.2e-9` | Better survival |
+| TP53 (`201746_at`) | Upregulated (1,096 nodes) | 0.89 (0.80–0.98) | `0.023` | Modestly better survival |
 
 ### 306-Node Hub Genes (507 total interactions)
 - **IGF1R:** Teprotumumab* (1.3378), Mecasermin* (0.6689 / 0.4778)
